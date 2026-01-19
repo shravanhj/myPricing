@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Shravan HJ | Software Consulting & Development</title>
+
+  <style>
+    :root {
+      --primary: #0f172a;
+      --secondary: #334155;
+      --accent: #2563eb;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--primary);
+      line-height: 1.6;
+    }
+
+    header {
+  position: relative;
+  background: 
+    linear-gradient(
+      rgba(2, 6, 23, 0.85),
+      rgba(15, 23, 42, 0.85)
+    ),
+    url("https://pngtree.com/free-backgrounds-photos/software");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #fff;
+  padding: 80px 20px;
+}
+
+    /* header {
+      background: linear-gradient(135deg, #020617, #0f172a);
+      color: #fff;
+      padding: 80px 20px;
+    } */
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    header h1 {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 18px;
+      color: #cbd5f5;
+      max-width: 600px;
+    }
+
+    section {
+      padding: 10px 20px;
+    }
+
+    h2 {
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 650px;
+      margin-bottom: 50px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .service {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 10px 25px rgba(15,23,42,0.08);
+      border-top: 4px solid var(--accent);
+    }
+
+    .service h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 22px;
+    }
+
+    .service p {
+      color: var(--secondary);
+      font-size: 15px;
+    }
+
+    .meta {
+      margin-top: 25px;
+      padding-top: 15px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 14px;
+      color: var(--muted);
+    }
+        .icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(37, 99, 235, 0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--accent);
+    }
+
+    .meta span {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    footer {
+      background: #020617;
+      color: #94a3b8;
+      padding: 40px 20px;
+      font-size: 14px;
+    }
+
+    footer strong {
+      color: #e5e7eb;
+    }
+
+    .highlight {
+      color: var(--accent);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>Shravan HJ</h1>
+    <p>
+      Software consultant specializing in scalable web and mobile applications
+      for growing businesses and internal teams.
+    </p>
+    <button onclick="downloadExcel()"
+      style="
+        padding: 12px 24px;
+        font-size: 15px;
+        border-radius: 8px;
+        border: none;
+        background: #2563eb;
+        color: #fff;
+        cursor: pointer;
+      ">
+      Download Feature Pricing
+    </button>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <h2>Services & Engagement Models</h2>
+    <p class="section-desc">
+      I work with businesses as a technology partner — pricing is based on scope,
+      complexity, and long-term support requirements.
+    </p>
+
+    <div class="services">
+
+      <div class="service">
+                <div class="icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M3 4h18v16H3zM7 8h10M7 12h6"/>
+          </svg>
+        </div>
+        <h3>Business & Portfolio Websites</h3>
+        <p>
+          Professional, brand-focused websites for businesses to establish
+          credibility and communicate services clearly.
+        </p>
+        <div class="meta">
+          <span><strong>Typical Engagement:</strong> Fixed Scope</span>
+          <span><strong>Investment Range:</strong> <span id="portfolioPrice"></span></span>
+        </div>
+      </div>
+
+      <div class="service">
+                <div class="icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </div>
+        <h3>Internal Web Applications</h3>
+        <p>
+          Custom dashboards, admin panels, and internal tools designed to
+          streamline operations and improve efficiency.
+        </p>
+        <div class="meta">
+          <span><strong>Typical Engagement:</strong> Milestone Based</span>
+          <span><strong>Project Range:</strong> <span id="internalAppPrice"></span></span>
+        </div>
+      </div>
+
+      <div class="service">
+                <div class="icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M7 4h10v16H7z"/>
+          </svg>
+        </div>
+        <h3>Mobile App Development</h3>
+        <p>
+          Cross-platform mobile applications built using modern frameworks with
+          scalability and performance in mind.
+        </p>
+        <div class="meta">
+          <span><strong>Platform:</strong> Android / iOS</span>
+          <span><strong>Project Range:</strong> <span id="mobileAppPrice"></span></span>
+        </div>
+      </div>
+
+      <div class="service">
+                <div class="icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M3 15a4 4 0 014-4h10a4 4 0 010 8H7a4 4 0 01-4-4z"/>
+          </svg>
+        </div>
+        <h3>Cloud Hosting & Deployment</h3>
+        <p>
+          Secure and cost-effective cloud infrastructure setup, deployment,
+          monitoring, and optimization.
+        </p>
+        <div class="meta">
+          <span><strong>Billing Model:</strong> Annual</span>
+          <span><strong>Infrastructure Range:</strong> <span id="hostingPrice"></span></span>
+        </div>
+      </div>
+
+      <div class="service">
+                <div class="icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 6v6l4 2"/>
+          </svg>
+        </div>
+        <h3>Maintenance & Support</h3>
+        <p>
+          Ongoing maintenance, enhancements, monitoring, and priority support to
+          ensure long-term system stability.
+        </p>
+        <div class="meta">
+          <span><strong>Engagement:</strong> Monthly Retainer</span>
+          <span><strong>Support Range:</strong> <span id="maintenancePrice"></span></span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section>
+  <div class="container">
+    <h2>Application Features & Pricing Structure</h2>
+    <p class="section-desc">
+      Core features are mandatory for system functionality.
+      Optional features can be added based on business needs.
+    </p>
+
+    <div class="services">
+
+      <!-- Mandatory Features -->
+      <div class="service">
+        <div class="icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 11c0-3 2-5 5-5s5 2 5 5-2 5-5 5-5-2-5-5z"/>
+          </svg>
+        </div>
+        <h3>Core (Mandatory) Features</h3>
+        <p>Included in the base project cost.</p>
+
+        <div class="meta" id="mandatoryFeatures"></div>
+      </div>
+
+      <!-- Optional Features -->
+      <div class="service">
+        <div class="icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 4v16m8-8H4"/>
+          </svg>
+        </div>
+        <h3>Optional / Add-on Features</h3>
+        <p>Charged additionally based on selection.</p>
+
+        <div class="meta" id="optionalFeatures"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Domain, Hosting & Technical Setup (Explained Simply)</h2>
+    <p class="section-desc">
+      These are basic requirements to make your website or application available online.
+      We handle setup and configuration end-to-end.
+    </p>
+
+    <div class="services">
+
+      <div class="service">
+        <h3>Domain Name</h3>
+        <p>
+          This is your website name (example: <strong>yourcompany.com</strong>).
+        </p>
+        <div class="meta">
+          <span><strong>Cost:</strong> ₹1500 – ₹15,000 per year</span>
+          <span><strong>Ownership:</strong> Client-owned</span>
+        </div>
+      </div>
+
+      <div class="service">
+        <h3>Hosting / Server</h3>
+        <p>
+          Hosting is where your website or application lives.
+          Without hosting, your site cannot be accessed online.
+        </p>
+        <div class="meta">
+          <span><strong>Cost:</strong> ₹2,500 – ₹5,000 per month</span>
+          <span><strong>Includes:</strong> Server, security, backups</span>
+        </div>
+      </div>
+
+      <div class="service">
+        <h3>Login & Security</h3>
+        <p>
+          Login is mandatory for internal systems to protect data
+          and control who can access what.
+        </p>
+        <div class="meta">
+          <span><strong>Status:</strong> Mandatory</span>
+          <span><strong>Cost:</strong> Included in base price</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Digital Marketing & SEO (Explained Simply)</h2>
+    <p class="section-desc">
+      Search Engine Optimization (SEO) helps your website appear on Google
+      when people search for your services. SEO is a gradual process and
+      results depend on competition and consistency.
+    </p>
+
+    <div class="services">
+
+      <div class="service">
+        <h3 id="seoBasicTitle"></h3>
+        <p id="seoBasicDesc"></p>
+        <div class="meta">
+          <span><strong>Cost:</strong> <span id="seoBasicPrice"></span></span>
+        </div>
+      </div>
+
+      <div class="service">
+        <h3 id="seoOngoingTitle"></h3>
+        <p id="seoOngoingDesc"></p>
+        <div class="meta">
+          <span><strong>Cost:</strong> <span id="seoOngoingPrice"></span></span>
+        </div>
+      </div>
+
+      <div class="service">
+        <h3 id="seoNoteTitle"></h3>
+        <p id="seoNoteDesc"></p>
+        <div class="meta">
+          <span><strong>Important:</strong> No ranking guarantees</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+<footer>
+  <div class="container">
+    <p>
+      <strong>Note:</strong> Final pricing is determined after requirement analysis
+      and scope definition. Any work outside the agreed scope is handled through
+      change requests.
+    </p>
+    <p>
+      shravanhj@gmail.com
+    </p>
+  </div>
+</footer>
+
+<script>
+
+const pricing = {
+  portfolio: "₹20,000 – ₹60,000",
+  internalApp: "₹1,50,000 – ₹2,00,000",
+  mobileApp: "₹1,50,000 – ₹4,50,000",
+  hosting: "₹35,000 – ₹60,000 / year",
+  maintenance: "₹15,000 – ₹20,000 / month"
+};
+
+const features = {
+  mandatory: [
+    {
+      name: "Requirement Analysis & Scope Definition",
+      price: "Included",
+      desc: "Understanding business workflow, defining features, and finalizing scope"
+    },
+    {
+      name: "System Architecture & Database Design",
+      price: "Included",
+      desc: "Designing application structure, data flow, and database schema"
+    },
+    {
+      name: "User Authentication & Authorization",
+      price: "Included",
+      desc: "Secure login system with role-based access control"
+    },
+    {
+      name: "Core Application Development",
+      price: "Included",
+      desc: "Development of agreed core features and business logic"
+    },
+    {
+      name: "Testing & Bug Fixing",
+      price: "Included",
+      desc: "Functional testing to ensure system stability"
+    },
+    {
+      name: "Deployment & Initial Setup",
+      price: "Included",
+      desc: "Deploying application to live server and making it accessible"
+    }
+  ],
+
+  optional: [
+    {
+      name: "Customer Feedback Module",
+      price: "₹8,000 – ₹15,000",
+      desc: "Collect feedback from users for service or product improvement"
+    },
+    {
+      name: "Ratings & Reviews",
+      price: "₹10,000 – ₹20,000",
+      desc: "Public or internal ratings for services or workflows"
+    },
+    {
+      name: "Email / SMS Notifications",
+      price: "₹6,000 – ₹15,000",
+      desc: "Automated alerts for actions like approvals or status changes"
+    },
+    {
+      name: "Reports & Data Export",
+      price: "₹10,000 – ₹25,000",
+      desc: "Download data in Excel or PDF for management or accounting"
+    },
+    {
+      name: "Third-party Integrations",
+      price: "₹15,000+",
+      desc: "Integration with payment gateways, CRM, or external systems"
+    },
+    {
+      name: "Advanced Security Enhancements",
+      price: "₹10,000 – ₹30,000",
+      desc: "Audit logs, access tracking, and additional security layers"
+    }
+  ]
+};
+
+const seoServices = {
+  basicSeo: {
+    title: "Basic SEO Setup (One-Time)",
+    price: "₹5,000 – ₹12,000",
+    includes: "Meta tags, basic on-page optimization, initial setup"
+  },
+  ongoingSeo: {
+    title: "Ongoing SEO & Content Support",
+    price: "₹8,000 – ₹20,000 / month",
+    includes: "Content updates, keyword tracking, performance monitoring"
+  },
+  rankingNote: {
+    title: "About Google First Page Ranking",
+    note: "First-page ranking cannot be guaranteed. SEO improves visibility over time based on competition and consistency."
+  }
+};
+
+
+  // Inject pricing
+  document.getElementById("portfolioPrice").textContent = pricing.portfolio;
+  document.getElementById("internalAppPrice").textContent = pricing.internalApp;
+  document.getElementById("mobileAppPrice").textContent = pricing.mobileApp;
+  document.getElementById("hostingPrice").textContent = pricing.hosting;
+  document.getElementById("maintenancePrice").textContent = pricing.maintenance;
+  // Inject SEO pricing (dynamic)
+document.getElementById("seoBasicTitle").textContent = seoServices.basicSeo.title;
+document.getElementById("seoBasicDesc").textContent = seoServices.basicSeo.includes;
+document.getElementById("seoBasicPrice").textContent = seoServices.basicSeo.price;
+
+document.getElementById("seoOngoingTitle").textContent = seoServices.ongoingSeo.title;
+document.getElementById("seoOngoingDesc").textContent = seoServices.ongoingSeo.includes;
+document.getElementById("seoOngoingPrice").textContent = seoServices.ongoingSeo.price;
+
+document.getElementById("seoNoteTitle").textContent = seoServices.rankingNote.title;
+document.getElementById("seoNoteDesc").textContent = seoServices.rankingNote.note;
+
+
+  // Render feature lists
+  const mandatoryDiv = document.getElementById("mandatoryFeatures");
+  const optionalDiv = document.getElementById("optionalFeatures");
+
+features.mandatory.forEach(f => {
+  mandatoryDiv.innerHTML += `
+    <span>
+      ✔ ${f.name} — <strong>${f.price}</strong><br/>
+      <small>${f.desc}</small>
+    </span>
+  `;
+});
+
+
+features.optional.forEach(f => {
+  optionalDiv.innerHTML += `
+    <span>
+      ➕ ${f.name} — <strong>${f.price}</strong><br/>
+      <small>${f.desc}</small>
+    </span>
+  `;
+});
+
+
+  // Excel download (CSV)
+  function downloadExcel() {
+    let csv = "Feature Type,Feature Name,Price\n";
+
+    features.mandatory.forEach(f => {
+      csv += `Mandatory,${f.name},${f.price}\n`;
+    });
+
+    features.optional.forEach(f => {
+      csv += `Optional,${f.name},${f.price}\n`;
+    });
+
+    const blob = new Blob([csv], { type: "text/csv" });
+    const url = window.URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "feature-pricing.xlsx";
+    a.click();
+
+    window.URL.revokeObjectURL(url);
+  }
+</script>
+
+
+</body>
+</html>
